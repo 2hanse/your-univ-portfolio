@@ -1,0 +1,129 @@
+.control {
+  min-width: 0;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid theme('borderColor.default');
+  border-radius: 4px;
+  padding: 7px 8px;
+  color: theme('textColor.secondary');
+  background: theme('colors.surface');
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.toolbarTrigger {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trigger:hover {
+  background: theme('colors.surface-hover');
+
+  color: theme('textColor.heading');
+  border-color: theme('borderColor.action-hover');
+}
+.trigger[aria-expanded='true'] {
+  outline: none;
+  box-shadow: none;
+  border-color: theme('colors.brand.500');
+}
+.trigger:focus-visible {
+  outline: 2px solid theme('colors.brand.500');
+  outline-offset: 2px;
+  border-color: theme('colors.brand.500');
+}
+.trigger svg {
+  flex-shrink: 0;
+}
+.plain {
+  border-color: transparent;
+  color: theme('textColor.muted');
+}
+.popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: theme('colors.surface');
+  color: theme('textColor.body');
+  box-shadow: theme('boxShadow.popover');
+  overflow: auto;
+  outline: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.option span {
+  min-width: 0;
+}
+.option svg {
+  flex-shrink: 0;
+}
+.option:hover,
+.active {
+  background: theme('colors.surface-hover');
+
+  color: theme('textColor.heading');
+}
+.selected {
+  background: theme('colors.brand.50');
+  color: theme('colors.brand.500');
+  font-weight: 600;
+}
+.selected.active,
+.selected:hover {
+  background: theme('colors.brand.50');
+  color: theme('colors.brand.700');
+}
+
+.trigger,
+.option {
+  transition:
+    background-color 150ms ease-in-out,
+    color 150ms ease-in-out,
+    border-color 150ms ease-in-out;
+}
+
+@media (max-width: 767px) {
+  .trigger,
+  .option {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .trigger {
+    position: relative;
+    min-height: 36px;
+  }
+  .trigger::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+}

@@ -1,0 +1,60 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: theme('colors.surface');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+.intro.hidden {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+.intro-inner {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+.intro h1 {
+  font-family: var(--display-font);
+  font-size: 100px;
+  line-height: 112px;
+  letter-spacing: 4px;
+  font-weight: 300;
+}
+.intro p {
+  margin-top: 32px;
+  font-size: 28px;
+  line-height: 40px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.intro .enter {
+  width: 384px;
+  max-width: 100%;
+  margin-top: 48px;
+  padding: 20px 32px;
+  font-size: 20px;
+  line-height: 28px;
+  gap: 32px;
+}
+.enter-icon {
+  width: 24px;
+  height: 24px;
+}
+.subtitle-mobile {
+  display: none;
+}
+.mobile-nav {
+  display: none;
+}
+
+:global(html[data-cover-visit='returning']) .intro[data-cover-pending='true'] {
+  display: none;
+}

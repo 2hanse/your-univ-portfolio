@@ -1,0 +1,124 @@
+@media (max-width: 1100px) {
+  .compare {
+    padding: 24px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .intro h1 {
+    font-size: 88px;
+    line-height: 100px;
+  }
+  .intro p {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .intro p {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 767px) {
+  .header {
+    padding: 0 16px;
+  }
+  .header .right {
+    gap: 8px;
+  }
+  .workspace {
+    display: block;
+    height: calc(100dvh - 108px);
+  }
+  .explore,
+  .compare {
+    height: 100%;
+    padding: 24px 16px;
+    border: 0;
+  }
+  .workspace[data-mobile='compare'] .explore,
+  .workspace[data-mobile='explore'] .compare {
+    display: none;
+  }
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 60px;
+    padding: 8px 16px;
+    gap: 8px;
+    background: theme('colors.surface');
+    border-top: 1px solid var(--line);
+    z-index: 10;
+  }
+  .mobile-nav button {
+    flex: 1;
+    border-radius: 8px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .mobile-nav button.active {
+    background: var(--blue);
+    color: var(--brand);
+  }
+  .toolbar {
+    padding-bottom: 8px;
+  }
+  .tab {
+    padding: 8px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .intro {
+    padding: 24px;
+  }
+  .intro h1 {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: 2px;
+  }
+  .intro p {
+    font-size: 12px;
+    line-height: 20px;
+    margin-top: 24px;
+  }
+  .subtitle-desktop {
+    display: none;
+  }
+  .subtitle-mobile {
+    display: inline;
+  }
+  .intro .enter {
+    width: 320px;
+    padding: 16px 24px;
+    font-size: 16px;
+    line-height: 24px;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .enter-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (min-width: 1440px) {
+  .workspace {
+    grid-template-columns: minmax(260px, 24%) minmax(0, 1fr) 0px;
+    transition: grid-template-columns 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *,
+  .shell *::before,
+  .shell *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

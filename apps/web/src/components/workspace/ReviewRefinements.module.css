@@ -1,0 +1,407 @@
+/* The comparison responds to its own available width, including panel resizing. */
+.compare {
+  container-type: inline-size;
+  container-name: comparison;
+}
+.table-head,
+.row {
+  grid-template-columns:
+    minmax(0, 20fr) minmax(0, 26fr) minmax(0, 8fr)
+    minmax(0, 18fr) minmax(0, 14fr) 112px 20px;
+}
+.row-wrap .remove {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  transform: none;
+  width: 44px;
+  height: auto;
+  min-height: 44px;
+}
+.shell .section-top h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+@container comparison (max-width: 760px) {
+  .comparison-grid {
+    min-width: 400px;
+  }
+  .table-head,
+  .row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 100px 88px 28px;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+  .table-head > .group-cell,
+  .table-head > .admission-column,
+  .row > .group-cell,
+  .row > .type-label {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-head > :nth-child(5),
+  .row > :nth-child(5) {
+    white-space: nowrap;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+.shell .hint,
+.shell .state {
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (max-width: 767px) {
+  .shell .mobile-nav {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .shell .add,
+  .shell .quiet,
+  .shell .retry,
+  .shell .load-more {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .shell .search-clear {
+    width: 44px;
+    height: 44px;
+    top: 2px;
+    right: 2px;
+  }
+  .shell .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.shell .header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.header > .logo {
+  justify-self: start;
+}
+.header > .right {
+  grid-column: 3;
+  justify-self: end;
+}
+.header-countdown {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.header-countdown strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .header-countdown {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .shell .header {
+    padding: 0 12px;
+    column-gap: 4px;
+  }
+  .shell .header .logo {
+    font-size: 16px;
+  }
+  .shell .header .right {
+    font-size: 12px;
+  }
+}
+
+.shell .explore > .hint {
+  flex-shrink: 0;
+  margin: 0 -24px -24px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--line);
+  background: theme('colors.surface');
+}
+@media (max-width: 767px) {
+  .shell .explore > .hint {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+
+.explore-controls .result-head {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-bottom: 0;
+  border-radius: 8px;
+  background: var(--canvas);
+  margin-bottom: 0;
+}
+
+.explore-controls .result-head > span {
+  white-space: nowrap;
+}
+.explore-controls .result-head .quiet {
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Firefox fallback; WebKit/Blink use a trackless rounded thumb below. */
+.shell * {
+  scrollbar-width: thin;
+  scrollbar-color: theme('borderColor.hover') transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .shell * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .shell *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .shell *::-webkit-scrollbar-track {
+    background: transparent;
+    border: 0;
+  }
+  .shell *::-webkit-scrollbar-thumb {
+    background: theme('borderColor.hover');
+    border: 0;
+    border-radius: 9999px;
+  }
+  .shell *::-webkit-scrollbar-thumb:hover {
+    background: theme('borderColor.strong');
+  }
+  .shell *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  .shell *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+.explore-controls .result-head .quiet:hover:not(:disabled) {
+  background: transparent;
+  color: var(--brand);
+}
+.explore-controls .result-head .quiet:active:not(:disabled) {
+  background: transparent;
+  color: var(--brand-active);
+}
+
+@media (max-width: 767px) {
+  .shell .mobile-nav {
+    margin: 0 16px;
+    width: calc(100% - 32px);
+    height: 60px;
+    padding: 8px 4px;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    isolation: isolate;
+  }
+  .shell .mobile-nav::before {
+    content: '';
+    position: absolute;
+    inset: 4px 0;
+    z-index: -1;
+    border-radius: 8px;
+    background: var(--sub);
+  }
+  .shell .mobile-nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+  .shell .mobile-nav button:hover:not(.active) {
+    background: var(--line);
+  }
+  .shell .mobile-nav button.active {
+    background: theme('colors.surface');
+    color: var(--brand);
+    box-shadow: theme('boxShadow.control-selected');
+    font-weight: 700;
+  }
+}
+@media (max-width: 767px) {
+  .header-countdown > .header-countdown-label {
+    display: none;
+  }
+}
+
+.mobile-card-meta {
+  display: none;
+}
+@media (min-width: 768px) {
+  @container comparison (max-width: 760px) {
+    .shell .row > .mobile-card-meta {
+      display: block;
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .shell .compare .comparison-grid {
+    min-width: 0;
+  }
+  .shell .compare .table-head {
+    position: absolute;
+    display: grid;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .shell .compare .row {
+    grid-template-columns: minmax(0, 1fr) 88px 28px;
+    gap: 4px 8px;
+    padding: 12px;
+  }
+  .shell .row > .university-cell {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .shell .row > .department-cell {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .shell .row > .mobile-card-meta {
+    display: block;
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .shell .row > .number:not(.rate) {
+    grid-column: 1;
+    grid-row: 4;
+    text-align: left;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+  }
+  .shell .row > .rate {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    align-self: center;
+  }
+  .shell .row-wrap .remove {
+    top: 50%;
+    bottom: auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .shell .mobile-nav {
+    margin-top: 16px;
+  }
+  .shell .workspace {
+    height: calc(100dvh - 124px);
+  }
+}
+
+@media (max-width: 767px) {
+  .shell .add,
+  .shell .result-head .quiet {
+    position: relative;
+    min-height: 28px;
+  }
+  .shell .add::after,
+  .shell .result-head .quiet::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+  .shell .search input {
+    font-size: 16px;
+  }
+  .shell .tabs {
+    gap: 4px;
+  }
+  .shell .tabs .tab {
+    padding: 8px 12px;
+  }
+}
+
+.compare {
+  display: flex;
+  flex-direction: column;
+}
+.compare > * {
+  flex-shrink: 0;
+}
+.compare > footer {
+  margin-top: auto;
+  padding: 48px 0 0;
+}
+
+.mobile-people {
+  display: none;
+}
+@media (max-width: 767px) {
+  .row .desktop-people {
+    display: none;
+  }
+  .row .mobile-people {
+    display: inline;
+  }
+}
+
+.shell .comparison-scroll:focus-visible,
+.shell .remove:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.shell .comparison-scroll {
+  border-radius: 4px;
+}
+
+@media (max-width: 359px) {
+  .shell .header .logo {
+    font-size: 14px;
+  }
+
+  .shell .header .right {
+    gap: 0;
+  }
+}

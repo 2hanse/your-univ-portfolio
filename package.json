@@ -1,0 +1,31 @@
+{
+  "name": "your-univ-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22.22.0 <23"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @your-univ/web dev",
+    "start": "pnpm --filter @your-univ/web start",
+    "build": "pnpm --filter @your-univ/web build",
+    "typecheck": "pnpm --filter @your-univ/web typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "check:lines": "node scripts/check-lines.mjs",
+    "test": "pnpm --filter @your-univ/web test",
+    "test:integration": "node --test tests/demo-api.test.mjs",
+    "check": "pnpm format:check && pnpm lint && pnpm check:lines && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "eslint": "^10.13.0",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

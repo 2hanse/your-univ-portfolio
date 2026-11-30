@@ -1,0 +1,338 @@
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  margin-left: 8px;
+  background: var(--brand);
+  color: theme('colors.white');
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+/* 좁은 패널에서는 확인일과 전체 비우기를 제목 아래 줄로 내립니다. */
+.compare-top {
+  flex-wrap: wrap;
+}
+.compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+.data-check {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--sub);
+  padding: 4px;
+  border-radius: 8px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tab:hover:not(.active) {
+  background: var(--line);
+}
+.tab.active[data-group=''] {
+  background: theme('colors.surface');
+  color: var(--brand);
+  box-shadow: theme('boxShadow.control-selected');
+  font-weight: 700;
+}
+.tab.group-0.active {
+  background: theme('colors.brand.50');
+  color: theme('colors.brand.700');
+  box-shadow: inset 0 0 0 1px theme('colors.brand.200');
+}
+.tab.group-1.active {
+  background: theme('colors.past.50');
+  color: theme('colors.past.700');
+  box-shadow: inset 0 0 0 1px theme('colors.past.200');
+}
+.tab.group-2.active {
+  background: theme('colors.urgent.50');
+  color: theme('colors.urgent.700');
+  box-shadow: inset 0 0 0 1px theme('colors.urgent.200');
+}
+.tab.zero:not(.active) {
+  color: var(--disabled);
+}
+.tab-divider {
+  height: 16px;
+  width: 1px;
+  background: theme('colors.track.strong');
+  margin: 0 4px;
+}
+.group-count {
+  font-variant-numeric: tabular-nums;
+}
+.table-head,
+.row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 20fr) minmax(0, 26fr) minmax(0, 8fr) minmax(0, 18fr)
+    minmax(0, 14fr) minmax(0, 14fr) 24px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+}
+.table-head {
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.row-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--light);
+}
+.row {
+  transition: background-color 150ms ease-in-out;
+}
+.row:hover {
+  background: var(--hover-surface);
+}
+.row .school-name {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--secondary);
+  font-weight: 600;
+}
+.row .unit-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.number {
+  text-align: right;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+.rate {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.rate strong {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rate small {
+  display: inline;
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.type-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--secondary);
+}
+.remove {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: var(--disabled);
+}
+.remove:hover {
+  background: var(--hover-surface);
+  color: var(--ink);
+}
+.remove:active {
+  scale: 0.95;
+}
+.empty {
+  padding: 48px 24px;
+  text-align: center;
+}
+.empty h3 {
+  margin-bottom: 8px;
+}
+.empty p {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--muted);
+}
+.empty button,
+.intro .enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: theme('colors.white');
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 700;
+  box-shadow: theme('boxShadow.primary');
+}
+.empty button {
+  margin-top: 24px;
+}
+.empty button:hover,
+.intro .enter:hover {
+  background: var(--brand-hover);
+}
+.empty button:active,
+.intro .enter:active {
+  background: var(--brand-active);
+  transform: scale(0.99);
+}
+
+.empty .mobile-empty-action {
+  display: none;
+}
+@media (max-width: 767px) {
+  .empty .mobile-empty-action {
+    display: inline-flex;
+  }
+}
+
+.comparison-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.comparison-grid {
+  min-width: 752px;
+}
+.university-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.university-cell .school-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.university-cell .unit-meta {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .school-name {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.department-cell {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.group-cell {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.type-label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.remove {
+  width: 24px;
+}
+.missing-rate strong {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.table-head .number {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.comparison-grid .number,
+.table-head > :nth-child(4),
+.row > .type-label {
+  text-align: center;
+}
+
+.row .unit-meta,
+.row .type-label,
+.row .group-cell > span {
+  font-size: 14px;
+  line-height: 20px;
+}
+.rate small {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.missing-rate strong {
+  font-size: 14px;
+  line-height: 20px;
+}
